@@ -42,13 +42,13 @@ version = if (project.hasProperty("githubReleaseTag")) {
 // Such as:
 // <libName>.jar will be the name of your build jar
 // <libName>.zip will be the name of your release file
-val libName = "myLibrary"
+val libName = "Dmx4ArtistsLinux"
 
 // The group ID of your library, which uniquely identifies your project.
 // It's often written in reverse domain name notation.
 // For example, if your website is "myDomain.com", your group ID would be "com.myDomain".
 // Replace "com.myDomain" with your own domain or organization name.
-group = "com.myDomain"
+group = "com.jaysonh"
 
 // The location of your sketchbook folder. The sketchbook folder holds your installed
 // libraries, tools, and modes. It is needed if you:
@@ -100,13 +100,14 @@ dependencies {
     // resolve Processing core
     compileOnly(group = "org.processing", name = "core", version = "4.3.1")
 
+
     // insert your external dependencies
     // For example uncomment the following line to declare commons-math3 as a dependency.
-    // implementation(group = "org.apache.commons", name = "commons-math3", version = "3.6.1")
+    implementation(group = "com.sun.jna", name = "jna", version = "3.0.9")
 
     // To add a dependency on a Processing library that is installed locally,
     // uncomment the line below, and replace <library folder> with the location of that library
-    // compileOnly(fileTree("$sketchbookLocation/libraries/<library folder>/library"))
+    //compileOnly(fileTree("$sketchbookLocation/libraries/Dmx4ArtistsLinux/library"))
 
     testImplementation(platform("org.junit:junit-bom:5.10.0"))
     testImplementation("org.junit.jupiter:junit-jupiter")
@@ -212,7 +213,7 @@ tasks.register("buildReleaseArtifacts") {
         println("Copy additional artifacts...")
         copy {
             from(rootDir)
-            include("README.md", "readme/**", "library.properties", "examples/**", "src/**")
+            include("README.md", "readme/**", "library.properties", "examples/**", "dependencies/**", "src/**")
 
             into(releaseDirectory)
             exclude("*.DS_Store", "**/networks/**")
@@ -274,6 +275,7 @@ tasks.register("deployToProcessingSketchbook") {
                 "examples/**",
                 "library/**",
                 "reference/**",
+                "dependencies/**",
                 "src/**"
             )
             into(installDirectory)
